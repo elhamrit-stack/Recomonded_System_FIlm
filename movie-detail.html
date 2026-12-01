@@ -7,6 +7,7 @@
     <title>Movie Detail Page</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/movie.css">
+    <link rel="stylesheet" href="css/custom.css" />
 
     <!--- google font link-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,6 +49,16 @@
           <div class="line"></div>
         </div>
       </nav>
+        <div class="search-bar">
+        <div class="search-container">
+          <div class="autocomplete-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="search" id="search-input" placeholder="Rechercher un film ou un genre..." autocomplete="off" />
+            <ul id="autocomplete-list" class="autocomplete-list"></ul>
+          </div>
+          <button type="button" id="btn-mic" aria-label="Recherche vocale"><i class="fa-solid fa-microphone"></i></button>
+        </div>
+      </div>
     </header>
 
     <!-- movie-detail section start  -->
@@ -215,8 +226,42 @@
         </div>
       </div>
     </footer>
+
+    <!-- Modal : notation 5 etoiles -->
+    <div class="modal-overlay" id="overlay-rating">
+      <div class="modal">
+        <button class="close-modal" id="close-rating">&times;</button>
+        <h2>Notez ce film</h2>
+        <img id="current-movie-img" src="" alt="" style="width:100%;height:220px;object-fit:cover;border-radius:8px;margin:0 auto 15px;display:block;">
+        <div id="current-movie-title" style="font-size:20px;color:#fff;text-align:center;margin-bottom:10px;"></div>
+        <div class="rating-stars" id="stars">
+          <input type="radio" id="star1" name="rating" value="1"><label for="star1"></label>
+          <input type="radio" id="star2" name="rating" value="2"><label for="star2"></label>
+          <input type="radio" id="star3" name="rating" value="3"><label for="star3"></label>
+          <input type="radio" id="star4" name="rating" value="4"><label for="star4"></label>
+          <input type="radio" id="star5" name="rating" value="5"><label for="star5"></label>
+        </div>
+        <div class="rating-result" id="rating-result">Aucune note selectionnee</div>
+        <button class="btn-primary" id="btn-see-reco" style="display:block;margin:20px auto 0;">Voir mes recommandations</button>
+      </div>
+    </div>
+
+    <!-- Modal : recommandations Top-K -->
+    <div class="modal-overlay" id="overlay-reco">
+      <div class="modal">
+        <button class="close-modal" id="close-reco">&times;</button>
+        <h2>Recommandations pour vous</h2>
+        <div id="reco-title" style="font-size:17px;color:#cecaca;text-align:center;margin-bottom:18px;line-height:1.5;"></div>
+        <div id="reco-movie" style="font-size:20px;color:#e2d703;font-weight:700;text-align:center;margin-bottom:8px;"></div>
+        <div id="reco-rating" style="font-size:14px;color:#bdbdbd;text-align:center;margin-bottom:18px;"></div>
+        <div id="reco-grid" class="reco-grid"></div>
+      </div>
+    </div>
+
     <script src="js/script.js"></script>
     <script src="js/navbar.js"></script>
+    <script src="js/movies-data.js"></script>
+    <script src="js/recommendations.js"></script>
 
   </body>
 </html>
